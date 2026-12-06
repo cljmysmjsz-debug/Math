@@ -11,6 +11,7 @@ Machine-checked formal proofs in **Lean 4.36.0** (Mathlib), verified by the auth
 - **Official Verdict:** `ACCEPTED` (authoritative Leck/Lean verification succeeded)
 - **Points Awarded:** `145`
 - **Submission ID:** `14482165bf31536e54b9c17a4896c35163e9f729`
+- **Published Upstream Commit:** [`796ceacddf14295aea1dbfcd0db8e01e7b880822`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/796ceacddf14295aea1dbfcd0db8e01e7b880822)
 - **Contributor:** `@cljmysmjsz-debug`
 - **Toolchain:** `leanprover/lean4:v4.36.0`
 - **Axioms Used:** `[propext, Classical.choice, Quot.sound]` (zero `sorry`, zero custom axioms)
