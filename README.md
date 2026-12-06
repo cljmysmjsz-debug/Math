@@ -64,3 +64,17 @@ Proved unconditionally by induction on the number of prime factors of squarefree
 2. Splits the tensor Gram kernel `gramKernel (p * D') α` across the 4 block pairs `(d₁, d₂)`, `(p d₁, d₂)`, `(d₁, p d₂)`, `(p d₁, p d₂)`.
 3. Orthogonally diagonalizes the `2 × 2` symmetric block `[[1, α p], [α p, 1]]` into `((1 + α p)/2) * gramQuad D' α (v + v(p·)) + ((1 - α p)/2) * gramQuad D' α (v - v(p·))`.
 4. Uses `|α p| < 1` (`1 - |α p| ≤ 1 ± α p`) and nonnegativity of the inductive `D'` quadratic forms to close the spectral lower bound `∏_{p ∣ D} (1 - |α p|)`.
+
+---
+
+## Open-Source Contributions (Pull Requests)
+
+### 1. `google-deepmind/formal-conjectures` — [PR #9387](https://github.com/google-deepmind/formal-conjectures/pull/9387)
+- **File:** `FormalConjectures/Paper/StrongSensitivityConjecture.lean`
+- **Contribution:** Formal proof of `@[category test]` lemma `StrongSensitivityConjecture.nisanExample_sensitivity` (`sensitivity (nisanExample n) = n / 2 + 2` for positive multiples `n` of `4`).
+- **Verification:** `lake --wfail build FormalConjectures.Paper.StrongSensitivityConjecture` (0 errors, 0 warnings); `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### 2. `leanprover-community/mathlib4` — [PR #47021](https://github.com/leanprover-community/mathlib4/pull/47021) (Closes [#43952](https://github.com/leanprover-community/mathlib4/issues/43952))
+- **File:** `Mathlib/Algebra/Lie/Basic.lean`
+- **Contribution:** Added `Group` instances (`aut`), `@[simp]` lemmas (`mul_apply`, `aut_inv`, `coe_inv`, `coe_pow`), and `autCongr` (`autCongr_refl`, `autCongr_symm`, `autCongr_trans`) for both `LieEquiv` (`L₁ ≃ₗ⁅R⁆ L₁`) and `LieModuleEquiv` (`M ≃ₗ⁅R,L⁆ M`).
+- **Verification:** `lake build Mathlib.Algebra.Lie.Basic Mathlib.Algebra.Lie.Subalgebra Mathlib.Algebra.Lie.OfAssociative Mathlib.Algebra.Lie.Derivation.Basic` (0 errors, 0 warnings) and `lake exe lint-style Mathlib.Algebra.Lie.Basic` (0 errors on `Mathlib/Algebra/Lie/Basic.lean`).
